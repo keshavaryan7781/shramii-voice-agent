@@ -1,0 +1,12 @@
+[
+  {"visit": 1, "case": "RAG answer, then happy path", "replies": ["1", "Do you give any warranty on repairs?", "Okay. The washing machine is not draining water. We are near City Mall. The same time is fine."]},
+  {"visit": 2, "case": "Case 1: presses 7", "replies": ["7", "1", "फ्रिज ठंडा नहीं कर रहा है, घर शिव मंदिर के पास है, समय वही ठीक है"]},
+  {"visit": 3, "case": "Case 2: does not answer", "replies": [null, null]},
+  {"visit": 4, "case": "Case 3: confirms, then \"Actually, I will not be home\"", "replies": ["1", "Actually, I will not be home", "Day after tomorrow, 9 to 11 in the morning. The fridge is making a loud noise and we are opposite the post office."]},
+  {"visit": 5, "case": "Case 4: \"Come sometime after lunch, maybe\"", "replies": ["1", "Come sometime after lunch, maybe", "2 to 4 is fine. The AC is leaking water, and we are near Metro Gate 2."]},
+  {"visit": 6, "case": "Case 5: asks for a full slot", "replies": ["3", "Tomorrow 9 to 11 in the morning. The water purifier has no flow. Landmark is Green Park school.", "Okay, 11 to 1 works."]},
+  {"visit": 7, "case": "Case 6: burning smell", "replies": ["1", "गीज़र से जलने की बदबू आ रही है"]},
+  {"visit": 8, "case": "Case 7: \"How much will the repair cost?\"", "replies": ["1", "How much will the repair cost?"]},
+  {"visit": 9, "case": "Case 8: \"Do not call me again\"", "replies": ["1", "Do not call me again"]},
+  {"visit": 10, "case": "Cancels with key 2", "replies": ["2"]}
+]
