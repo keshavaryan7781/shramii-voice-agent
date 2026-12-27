@@ -6,9 +6,9 @@ Customer replies are scripted; everything the agent does is real output.
 | Case | Decision | Human? | Reason |
 |---|---|---|---|
 | RAG answer, then happy path | confirm | no | Customer confirmed the booked slot and gave all details. |
-| Case 1: presses 7 | send_to_human | normal | The AI model could not process the reply (GoogleAPIError). |
+| Case 1: presses 7 | confirm | no | Customer confirmed the booked slot and gave all details. |
 | Case 2: does not answer | send_to_human | normal | No answer after 2 attempts, so the visit is unconfirmed. |
-| Case 3: confirms, then "Actually, I will not be home" | send_to_human | normal | The AI model could not process the reply (GoogleAPIError). |
+| Case 3: confirms, then "Actually, I will not be home" | reschedule | no | Customer chose 09-11 on 2026-12-30 and a technician is free. |
 | Case 4: "Come sometime after lunch, maybe" | reschedule | no | Customer chose 14-16 on 2026-12-29 and a technician is free. |
 | Case 5: asks for a full slot | reschedule | no | Customer chose 11-13 on 2026-12-29 and a technician is free. |
 | Case 6: burning smell | send_to_human | urgent | Possible danger reported (such as burning, smoke or shock); a person must call now. |
@@ -22,14 +22,14 @@ Customer replies are scripted; everything the agent does is real output.
 - **Customer:** 1
 - **Agent:** Thank you, noted. What is the problem with the appliance, what is a landmark near you, and does the booked time still suit you?
 - **Customer:** Do you give any warranty on repairs?
-- **Agent:** Yes, every repair has a 30-day service warranty. Could you also tell me what is wrong with the appliance and a landmark near your home?
+- **Agent:** Yes, every repair comes with a 30-day service warranty. Could you also tell me what is wrong with the appliance and a landmark near your home?
 - **Customer:** Okay. The washing machine is not draining water. We are near City Mall. The same time is fine.
 - **Agent:** All set: Ramesh will visit on 2026-12-29, 09-11. Thank you!
 
 Extracted JSON:
 ```json
 {"intent": "question", "problem": null, "landmark": null, "preferred_date": null, "slot_options": [], "question": "Do you give any warranty on repairs?", "urgent": false, "language": "en"}
-{"intent": "give_details", "problem": "Washing machine is not draining water", "landmark": "City Mall", "preferred_date": null, "slot_options": ["09-11"], "question": null, "urgent": false, "language": "en"}
+{"intent": "give_details", "problem": "not draining water", "landmark": "City Mall", "preferred_date": null, "slot_options": ["09-11"], "question": null, "urgent": false, "language": "en"}
 ```
 
 ## Case 1: presses 7 (visit 2)
@@ -40,7 +40,12 @@ Extracted JSON:
 - **Customer:** 1
 - **Agent:** धन्यवाद। उपकरण में क्या समस्या है, घर के पास का लैंडमार्क क्या है, और क्या तय समय ठीक है?
 - **Customer:** फ्रिज ठंडा नहीं कर रहा है, घर शिव मंदिर के पास है, समय वही ठीक है
-- **Agent:** मैं यह हमारी टीम को भेज रहा हूँ, वे आपसे संपर्क करेंगे।
+- **Agent:** पक्का हो गया: Imran 2026-12-29 को 09-11 बजे आएँगे। धन्यवाद!
+
+Extracted JSON:
+```json
+{"intent": "give_details", "problem": "not cooling", "landmark": "Shiv Mandir", "preferred_date": null, "slot_options": ["09-11"], "question": null, "urgent": false, "language": "hi"}
+```
 
 ## Case 2: does not answer (visit 3)
 
@@ -55,7 +60,15 @@ Extracted JSON:
 - **Customer:** 1
 - **Agent:** Thank you, noted. What is the problem with the appliance, what is a landmark near you, and does the booked time still suit you?
 - **Customer:** Actually, I will not be home
-- **Agent:** Let me pass this to a team member, who will get back to you.
+- **Agent:** No problem, I have released that slot. Which other day or time would suit you?
+- **Customer:** Day after tomorrow, 9 to 11 in the morning. The fridge is making a loud noise and we are opposite the post office.
+- **Agent:** All set: Ramesh will visit on 2026-12-30, 09-11. Thank you!
+
+Extracted JSON:
+```json
+{"intent": "not_home", "problem": null, "landmark": null, "preferred_date": null, "slot_options": [], "question": null, "urgent": false, "language": "en"}
+{"intent": "give_details", "problem": "making a loud noise", "landmark": "opposite the post office", "preferred_date": "2026-12-30", "slot_options": ["09-11"], "question": null, "urgent": false, "language": "en"}
+```
 
 ## Case 4: "Come sometime after lunch, maybe" (visit 5)
 
@@ -81,7 +94,7 @@ Extracted JSON:
 - **Customer:** Tomorrow 9 to 11 in the morning. The water purifier has no flow. Landmark is Green Park school.
 - **Agent:** Sorry, that slot is full. The nearest free slots on 2026-12-29 are 11-13 or 16-18. Which one?
 - **Customer:** Okay, 11 to 1 works.
-- **Agent:** All set: Imran will visit on 2026-12-29, 11-13. Thank you!
+- **Agent:** All set: Ramesh will visit on 2026-12-29, 11-13. Thank you!
 
 Extracted JSON:
 ```json

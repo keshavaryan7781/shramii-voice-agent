@@ -30,14 +30,14 @@ Context:
 
 @lru_cache
 def _model(name: str):
-    return init_chat_model(name, timeout=30, max_retries=2)
+    return init_chat_model(name, timeout=20, max_retries=1)
 
 
 def _structured(schema):
     name = os.getenv("MODEL")
     if not name:
         raise RuntimeError("MODEL is not set. Fill in .env (see .env.example).")
-    return _model(name).with_structured_output(schema)
+    return _model(name).with_structured_output(schema).with_retry(stop_after_attempt=5)
 
 
 def extract_reply(reply: str, agent_said: str, appliance: str, booked: str) -> CustomerReply:
